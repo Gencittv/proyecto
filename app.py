@@ -24,7 +24,7 @@ with st.sidebar:
 equipos, M0, clave = EQUIPOS_EJEMPLO, matriz_desde_enlaces(EQUIPOS_EJEMPLO, ENLACES_EJEMPLO), "ejemplo"
 
 if modo == "Armar manualmente":
-    n = st.sidebar.number_input("Cantidad de equipos", min_value=2, max_value=10, value=5, step=1)
+    n = st.sidebar.number_input("Cantidad de equipos", min_value=2, max_value=24, value=5, step=1)
     equipos = [chr(65 + i) for i in range(int(n))]
     M0 = np.full((int(n), int(n)), INF)
     np.fill_diagonal(M0, 0)
