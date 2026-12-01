@@ -149,7 +149,7 @@ def dibujar_red(M, equipos, ruta=None):
                 G.add_edge(i, j, w=M[i, j])
     pos = nx.spring_layout(G, seed=4, k=2.0 / max(n, 1) ** 0.5)
     # figura más grande cuando hay más equipos
-    fig = Figure(figsize=(max(7, n * 1.1), max(5, n * 0.8)))
+    fig = Figure(figsize=(min(max(7, n * 0.7), 14), min(max(5, n * 0.5), 10)))
     ax = fig.subplots()
     nx.draw_networkx_edges(G, pos, ax=ax, edge_color="#9aa0a6", width=1.5)
     if ruta:
