@@ -147,19 +147,25 @@ def dibujar_red(M, equipos, ruta=None):
         for j in range(i + 1, n):
             if np.isfinite(M[i, j]):
                 G.add_edge(i, j, w=M[i, j])
-    pos = nx.spring_layout(G, seed=4)
-    fig = Figure(figsize=(6, 4.5))
+    pos = nx.spring_layout(G, seed=4, k=2.0 / max(n, 1) ** 0.5)
+    # figura más grande cuando hay más equipos
+    fig = Figure(figsize=(max(7, n * 1.1), max(5, n * 0.8)))
     ax = fig.subplots()
     nx.draw_networkx_edges(G, pos, ax=ax, edge_color="#9aa0a6", width=1.5)
     if ruta:
         aristas = list(zip(ruta, ruta[1:]))
         nx.draw_networkx_edges(G, pos, edgelist=aristas, ax=ax, edge_color="#d93025", width=4)
-    nx.draw_networkx_nodes(G, pos, ax=ax, node_color="#1a73e8", node_size=900)
-    nx.draw_networkx_labels(G, pos, labels={i: equipos[i] for i in range(n)},
-                            font_color="white", font_weight="bold", ax=ax)
+    nx.draw_networkx_nodes(G, pos, ax=ax, node_color="#1a73e8", node_size=300)
+    # nombres sobre el nodo, con fondo blanco para que se lean con cualquier largo
+    for i, (x, y) in pos.items():
+        ax.annotate(equipos[i], (x, y), xytext=(0, 14), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=9, fontweight="bold", color="#202124",
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#1a73e8", lw=1), zorder=5)
     nx.draw_networkx_edge_labels(
         G, pos, edge_labels={(a, b): f"{d['w']:g} ms" for a, b, d in G.edges(data=True)},
-        ax=ax, font_size=9)
+        ax=ax, font_size=8, rotate=False,
+        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+    ax.margins(0.18)
     ax.set_axis_off()
     fig.tight_layout()
     return fig
